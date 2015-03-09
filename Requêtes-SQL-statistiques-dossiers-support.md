@@ -1,6 +1,6 @@
 ### Pour le détail des dossiers déjà affectés à un gestionnaire
     select  distinct a.reference, a.first_name, a.last_name, s.estimated_prime, d.archive_number, min(dates.created_at)
-  from (
+    from (
     select
     d1.reference, d1.gestionnaire_id, u.first_name, u.last_name
     from contact_history ch
