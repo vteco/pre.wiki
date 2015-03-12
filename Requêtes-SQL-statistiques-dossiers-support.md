@@ -17,8 +17,11 @@
     and d2.gestionnaire_id is not null) a
     inner join dossier d on d.reference = a.reference
     inner join simulation s on s.id=d.admin_simulation_id
-    inner join (select dossier_id, created_at from contact_history
-    union select dossier_id, created_at from dossier_file) dates on dates.dossier_id=d.id
+    inner join (
+      select dossier_id, created_at from contact_history where is_treated=0
+      union 
+      select dossier_id, created_at from dossier_file where file_status='pending'
+    ) dates on dates.dossier_id=d.id
     group by d.id
 
 ### Pour le détail des dossiers non affectés à un gestionnaire
@@ -38,8 +41,11 @@
         and d2.gestionnaire_id is null) a
     inner join dossier d on d.reference = a.reference
     inner join simulation s on s.id=d.admin_simulation_id
-    inner join (select dossier_id, created_at from contact_history
-    union select dossier_id, created_at from dossier_file) dates on dates.dossier_id=d.id
+    inner join (
+      select dossier_id, created_at from contact_history where is_treated=0
+      union 
+      select dossier_id, created_at from dossier_file where file_status='pending'
+    ) dates on dates.dossier_id=d.id
     group by d.id
 
 
